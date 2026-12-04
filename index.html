@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -6,115 +7,236 @@
 <meta name="theme-color" content="#7020b5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pix Alerta">
+
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+
 <title>Pix Alerta</title>
 
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f5f1fa;font-family:Arial,sans-serif;color:#241b2b}
-header{background:#7020b5;color:white;padding:28px 20px;border-radius:0 0 25px 25px}
-h1{margin:0 0 20px}
-.saldo{font-size:30px;font-weight:bold}
-main{padding:20px;max-width:500px;margin:auto}
-.card{background:white;padding:20px;border-radius:18px;margin-bottom:16px;box-shadow:0 3px 12px #0000000c}
-input,button{width:100%;padding:14px;margin-top:10px;border-radius:10px;font-size:16px}
-input{border:1px solid #ddd}
-button{border:0;background:#7020b5;color:white;font-weight:bold}
-.sec{background:#eee;color:#40205c}
-.green{color:#16834b}
-.item{padding:13px 0;border-bottom:1px solid #eee}
-.small{font-size:12px;color:#777}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f5f1fa;
+  font-family: Arial, sans-serif;
+  color: #241b2b;
+}
+
+header {
+  background: #7020b5;
+  color: white;
+  padding: 28px 20px;
+  border-radius: 0 0 25px 25px;
+}
+
+h1 { margin: 0 0 20px; }
+
+.saldo {
+  font-size: 30px;
+  font-weight: bold;
+}
+
+main {
+  padding: 20px;
+  max-width: 500px;
+  margin: auto;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px #0000000c;
+}
+
+input, button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+input { border: 1px solid #ddd; }
+
+button {
+  border: 0;
+  background: #7020b5;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.sec {
+  background: #eee;
+  color: #40205c;
+}
+
+.green { color: #16834b; }
+
+.item {
+  padding: 13px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.small {
+  font-size: 12px;
+  color: #777;
+}
 </style>
 </head>
 
 <body>
+
 <header>
-<h1 id="titulo">Pix Alerta</h1>
-<div class="small" style="color:white">SALDO DEMONSTRATIVO</div>
-<div class="saldo">R$ 2.450,00</div>
-<div class="small" style="color:white">Valores fictícios para demonstração</div>
+  <h1 id="titulo">Pix Alerta</h1>
+  <div class="small" style="color:white">SALDO DEMONSTRATIVO</div>
+  <div class="saldo">R$ 2.450,00</div>
+  <div class="small" style="color:white">
+    Valores fictícios para demonstração
+  </div>
 </header>
 
 <main>
-<div class="card">
-<h3>Notificações</h3>
-<p id="status">Notificações ainda não ativadas.</p>
-<button onclick="ativarNotificacoes()">Ativar notificações</button>
-</div>
 
-<div class="card">
-<h3>Trocar ícone das notificações</h3>
+  <div class="card">
+    <h3>Notificações</h3>
+    <p id="status">Notificações ainda não ativadas.</p>
+    <button onclick="ativarNotificacoes()">
+      Ativar notificações
+    </button>
+  </div>
 
-<img id="previewIcone" src="./icon-192.png" alt="Prévia do ícone"
-style="width:100px;height:100px;object-fit:cover;border-radius:22px;display:block;margin:15px auto">
+  <div class="card">
+    <h3>Trocar ícone das notificações</h3>
 
-<input type="file" id="escolherIcone" accept="image/png,image/jpeg,image/webp">
+    <img
+      id="previewIcone"
+      src="./icon-192.png"
+      alt="Prévia do ícone"
+      style="width:100px;height:100px;object-fit:cover;border-radius:22px;display:block;margin:15px auto"
+    >
 
-<button class="sec" onclick="salvarIcone()">Salvar novo ícone</button>
-<button class="sec" onclick="restaurarIcone()">Restaurar ícone original</button>
+    <input
+      type="file"
+      id="escolherIcone"
+      accept="image/png,image/jpeg,image/webp"
+    >
 
-<h3>Trocar nome do aplicativo</h3>
-<input id="nomeApp" placeholder="Novo nome do aplicativo">
-<button class="sec" onclick="mudarNome()">Salvar nome</button>
-</div>
+    <button class="sec" onclick="salvarIcone()">
+      Salvar novo ícone
+    </button>
 
-<div class="card">
-<h3>Simular movimentação Pix</h3>
-<input id="pessoa" placeholder="Nome fictício">
-<input id="valor" placeholder="Valor (ex.: 150,00)" inputmode="decimal">
-<button onclick="simular('Recebido')">Simular Pix recebido</button>
-<button class="sec" onclick="simular('Enviado')">Simular Pix enviado</button>
-<p class="small">SIMULAÇÃO — não representa pagamento real.</p>
-</div>
+    <button class="sec" onclick="restaurarIcone()">
+      Restaurar ícone original
+    </button>
 
-<div class="card">
-<h3>Histórico de simulações</h3>
-<div id="historico">Nenhuma simulação realizada.</div>
-<button class="sec" onclick="limpar()">Limpar histórico</button>
-</div>
+    <h3>Trocar nome do aplicativo</h3>
+
+    <input
+      id="nomeApp"
+      placeholder="Novo nome do aplicativo"
+      maxlength="30"
+    >
+
+    <button class="sec" onclick="mudarNome()">
+      Salvar nome
+    </button>
+  </div>
+
+  <div class="card">
+    <h3>Simular movimentação Pix</h3>
+
+    <input id="pessoa" placeholder="Nome fictício">
+
+    <input
+      id="valor"
+      placeholder="Valor (ex.: 150,00)"
+      inputmode="decimal"
+    >
+
+    <button onclick="simular('Recebido')">
+      Simular Pix recebido
+    </button>
+
+    <button class="sec" onclick="simular('Enviado')">
+      Simular Pix enviado
+    </button>
+
+    <p class="small">
+      SIMULAÇÃO — não representa pagamento real.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>Histórico de simulações</h3>
+    <div id="historico">Nenhuma simulação realizada.</div>
+
+    <button class="sec" onclick="limpar()">
+      Limpar histórico
+    </button>
+  </div>
+
 </main>
 
 <script>
 "use strict";
 
 let dados = [];
+
 try {
-  const salvo = JSON.parse(localStorage.getItem("pixHistorico") || "[]");
+  const salvo = JSON.parse(
+    localStorage.getItem("pixHistorico") || "[]"
+  );
+
   dados = Array.isArray(salvo) ? salvo : [];
-} catch(e) {}
+} catch (e) {
+  dados = [];
+}
 
 let registroPush = null;
+
 const ICONE_ORIGINAL = "./icon-192.png";
 
-async function prepararServiceWorker(){
+async function prepararServiceWorker() {
   if (!("serviceWorker" in navigator)) return null;
+
   try {
-    registroPush = await navigator.serviceWorker.register("./service-worker.js");
+    registroPush = await navigator.serviceWorker.register(
+      "./service-worker.js"
+    );
+
     await navigator.serviceWorker.ready;
     return registroPush;
-  } catch(e) {
+
+  } catch (e) {
     console.error(e);
     return null;
   }
 }
 
-async function ativarNotificacoes(){
+async function ativarNotificacoes() {
   const status = document.getElementById("status");
 
   if (!("Notification" in window)) {
-    status.textContent = "Este navegador não oferece suporte a notificações.";
+    status.textContent =
+      "Este navegador não oferece suporte a notificações.";
     return;
   }
 
   if (!window.isSecureContext) {
-    status.textContent = "É necessário acessar o site por HTTPS.";
+    status.textContent =
+      "É necessário acessar o site por HTTPS.";
     return;
   }
 
   const registro = await prepararServiceWorker();
+
   if (!registro) {
-    status.textContent = "Não foi possível registrar o serviço de notificações.";
+    status.textContent =
+      "Não foi possível registrar o serviço de notificações.";
     return;
   }
 
@@ -122,188 +244,12 @@ async function ativarNotificacoes(){
     const permissao = await Notification.requestPermission();
 
     if (permissao === "granted") {
-      status.textContent = "Notificações permitidas neste dispositivo!";
+      status.textContent =
+        "Notificações de demonstração permitidas!";
 
-      await registro.showNotification("Pix Alerta — simulação", {
-        body: "Notificações de demonstração ativadas.",
-        icon: localStorage.getItem("pixIcone") || ICONE_ORIGINAL,
-        badge: localStorage.getItem("pixIcone") || ICONE_ORIGINAL,
-        tag: "pix-alerta-teste"
-      });
-    } else {
-      status.textContent = "Permissão não concedida.";
-    }
-  } catch(e) {
-    status.textContent = "Não foi possível ativar as notificações.";
-  }
-}
+      const icone =
+        localStorage.getItem("pixIcone") || ICONE_ORIGINAL;
 
-async function notificar(tipo, pessoa, valor){
-  if (!("Notification" in window) ||
-      Notification.permission !== "granted") return;
-
-  const registro = registroPush || await prepararServiceWorker();
-  if (!registro) return;
-
-  const icone = localStorage.getItem("pixIcone") || ICONE_ORIGINAL;
-
-  try {
-    await registro.showNotification("Nubank", {
-      body: "Pix " + tipo.toLowerCase() +
-            ": R$ " + valor + " — " + pessoa,
-      tag: "pix-alerta-" + Date.now(),
-      icon: icone,
-      badge: icone
-    });
-  } catch(e) {
-    console.error(e);
-  }
-}
-
-function salvarIcone(){
-  const arquivo = document.getElementById("escolherIcone").files[0];
-
-  if(!arquivo){
-    alert("Escolha uma imagem primeiro.");
-    return;
-  }
-
-  if(!["image/png","image/jpeg","image/webp"].includes(arquivo.type)){
-    alert("Escolha PNG, JPG ou WEBP.");
-    return;
-  }
-
-  if(arquivo.size > 2 * 1024 * 1024){
-    alert("A imagem deve ter no máximo 2 MB.");
-    return;
-  }
-
-  const leitor = new FileReader();
-
-  leitor.onload = function(){
-    const imagem = new Image();
-
-    imagem.onload = function(){
-      const canvas = document.createElement("canvas");
-      const escala = Math.min(1,512 / Math.max(imagem.width,imagem.height));
-      canvas.width = Math.max(1,Math.round(imagem.width * escala));
-      canvas.height = Math.max(1,Math.round(imagem.height * escala));
-      canvas.getContext("2d").drawImage(imagem,0,0,canvas.width,canvas.height);
-
-      try {
-        const imagemFinal = canvas.toDataURL("image/png");
-        localStorage.setItem("pixIcone",imagemFinal);
-        document.getElementById("previewIcone").src = imagemFinal;
-        alert("Imagem salva para as notificações!");
-      } catch(e) {
-        alert("Não foi possível salvar a imagem.");
-      }
-    };
-
-    imagem.onerror = () => alert("Imagem inválida.");
-    imagem.src = leitor.result;
-  };
-
-  leitor.onerror = () => alert("Erro ao ler imagem.");
-  leitor.readAsDataURL(arquivo);
-}
-
-function restaurarIcone(){
-  localStorage.removeItem("pixIcone");
-  document.getElementById("previewIcone").src = ICONE_ORIGINAL;
-  document.getElementById("escolherIcone").value = "";
-  alert("Ícone original restaurado.");
-}
-
-function mudarNome(){
-  const n = document.getElementById("nomeApp").value.trim();
-  if(n){
-    document.getElementById("titulo").textContent = n;
-    localStorage.setItem("pixNome",n);
-  }
-}
-
-function simular(tipo){
-  const pessoa = document.getElementById("pessoa").value.trim();
-  const valor = document.getElementById("valor").value.trim();
-
-  if(!pessoa || !/^\d+(,\d{1,2})?$/.test(valor) ||
-     Number(valor.replace(",",".")) <= 0){
-    alert("Digite um nome fictício e um valor válido.");
-    return;
-  }
-
-  dados.unshift({
-    pessoa,valor,tipo,
-    data:new Date().toLocaleString("pt-BR")
-  });
-
-  try {
-    localStorage.setItem("pixHistorico",JSON.stringify(dados));
-  } catch(e) {
-    dados.shift();
-    alert("Não foi possível salvar o histórico.");
-    return;
-  }
-
-  mostrar();
-  void notificar(tipo,pessoa,valor);
-  alert("SIMULAÇÃO: Pix " + tipo.toLowerCase() +
-        " de R$ " + valor + ". Não é uma transação real.");
-}
-
-function mostrar(){
-  const h = document.getElementById("historico");
-  h.replaceChildren();
-
-  if(!dados.length){
-    h.textContent = "Nenhuma simulação realizada.";
-    return;
-  }
-
-  dados.forEach(d => {
-    const item = document.createElement("div");
-    item.className = "item";
-
-    const nome = document.createElement("strong");
-    nome.textContent = "Pix " + d.tipo + " • SIMULAÇÃO";
-
-    const detalhe = document.createElement("div");
-    detalhe.className = "small";
-    detalhe.textContent = d.pessoa + " • " + (d.data || "");
-
-    const valor = document.createElement("div");
-    valor.className = d.tipo === "Recebido" ? "green" : "";
-    valor.textContent = (d.tipo === "Recebido" ? "+ " : "- ") + "R$ " + d.valor;
-
-    item.append(nome,detalhe,valor);
-    h.appendChild(item);
-  });
-}
-
-function limpar(){
-  if(confirm("Apagar todas as simulações?")){
-    dados = [];
-    localStorage.removeItem("pixHistorico");
-    mostrar();
-  }
-}
-
-const nomeSalvo = localStorage.getItem("pixNome");
-if(nomeSalvo) document.getElementById("titulo").textContent = nomeSalvo;
-
-const iconeSalvo = localStorage.getItem("pixIcone");
-if(iconeSalvo) document.getElementById("previewIcone").src = iconeSalvo;
-
-if("Notification" in window){
-  document.getElementById("status").textContent =
-    Notification.permission === "granted"
-      ? "Notificações permitidas."
-      : "Notificações ainda não ativadas.";
-}
-
-void prepararServiceWorker();
-mostrar();
-</script>
-</body>
-</html>
+      await registro.showNotification(
+        "Pix Alerta — simulação",
+        {

@@ -144,7 +144,7 @@ async function notificar(tipo, pessoa, valor){
   if (!registro) return;
 
   await registro.showNotification("Nubank ", {
-    body: "Pix Recebido" + tipo.toLowerCase() +
+    body: "Pix" + tipo.toLowerCase() +
           ": R$ " + valor + " — " + pessoa,
     tag: "pix-alerta-" + Date.now(),
     icon: "./icon-192.png",

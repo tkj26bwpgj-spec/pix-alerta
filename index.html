@@ -181,10 +181,8 @@ async function notificar(tipo, pessoa, valor){
     body: "Pix " + tipo.toLowerCase() +
           ": R$ " + valor + " — " + pessoa,
     tag: "pix-alerta-" + Date.now(),
-    icon: "./icon-192.png",
-    badge: "./icon-192.png"
-  });
-}
+    icon: localStorage.getItem("pixIcone") || "./icon-192.png",
+badge: localStorage.getItem("pixIcone") || "./icon-192.png"
 
 function mudarNome(){
   const n = document.getElementById("nomeApp").value.trim();

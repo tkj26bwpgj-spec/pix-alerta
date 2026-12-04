@@ -1,207 +1,3 @@
-DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#7020b5">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Pix Alerta">
-<title>Pix Alerta</title>
-
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#f5f1fa;
- font-family:Arial,sans-serif;
- color:#241b2b;
-}
-header{
- background:#7020b5;
- color:white;
- padding:28px 20px;
- border-radius:0 0 25px 25px;
-}
-h1{margin:0 0 20px}
-.saldo{font-size:30px;font-weight:bold}
-main{padding:20px;max-width:500px;margin:auto}
-.card{
- background:white;
- padding:20px;
- border-radius:18px;
- margin-bottom:16px;
- box-shadow:0 3px 12px #0000000c;
-}
-input,button{
- width:100%;
- padding:14px;
- margin-top:10px;
- border-radius:10px;
- font-size:16px;
-}
-input{border:1px solid #ddd}
-button{
- border:0;
- background:#7020b5;
- color:white;
- font-weight:bold;
-}
-.sec{background:#eee;color:#40205c}
-.green{color:#16834b}
-.item{padding:13px 0;border-bottom:1px solid #eee}
-.small{font-size:12px;color:#777}
-</style>
-</head>
-
-<body>
-
-<header>
-<h1 id="titulo">Pix Alerta</h1>
-<div class="small" style="color:white">
-SALDO DEMONSTRATIVO
-</div>
-<div class="saldo">R$ 2.450,00</div>
-<div class="small" style="color:white">
-Valores fictícios para demonstração
-</div>
-</header>
-
-<main>
-
-<div class="card">
-<h3>Personalizar aplicativo</h3>
-<input id="nomeApp" placeholder="Novo nome do aplicativo">
-<button class="sec" onclick="mudarNome()">
-Salvar nome
-</button>
-</div>
-
-<div class="card">
-<h3>Simular movimentação Pix</h3>
-
-<input id="pessoa" placeholder="Nome fictício">
-
-<input id="valor"
-placeholder="Valor (ex.: 150,00)"
-inputmode="decimal">
-
-<button onclick="simular('Recebido')">
-Simular Pix recebido
-</button>
-
-<button class="sec" onclick="simular('Enviado')">
-Simular Pix enviado
-</button>
-
-<p class="small">
-SIMULAÇÃO — não representa pagamento real.
-</p>
-</div>
-
-<div class="card">
-<h3>Histórico de simulações</h3>
-<div id="historico">
-Nenhuma simulação realizada.
-</div>
-<button class="sec" onclick="limpar()">
-Limpar histórico
-</button>
-</div>
-
-</main>
-
-<script>
-let dados=JSON.parse(
- localStorage.getItem("pixHistorico")||"[]"
-);
-
-function mudarNome(){
- let n=document.getElementById("nomeApp").value.trim();
- if(n){
- document.getElementById("titulo").textContent=n;
- localStorage.setItem("pixNome",n);
- }
-}
-
-function simular(tipo){
- let pessoa=document.getElementById("pessoa").value.trim();
- let valor=document.getElementById("valor").value.trim();
-
- if(!pessoa||!valor||
- !/^\d+(,\d{1,2})?$/.test(valor)||
- Number(valor.replace(",","."))<=0){
- alert("Digite um nome e um valor válido.");
- return;
- }
-
- dados.unshift({
- pessoa:pessoa,
- valor:valor,
- tipo:tipo
- });
-
- localStorage.setItem(
- "pixHistorico",
- JSON.stringify(dados)
- );
-
- mostrar();
-
- alert(
- "SIMULAÇÃO: Pix "+tipo.toLowerCase()+
- " de R$ "+valor+" para "+pessoa
- );
-}
-
-function mostrar(){
- let h=document.getElementById("historico");
- h.innerHTML="";
-
- if(!dados.length){
- h.textContent="Nenhuma simulação realizada.";
- return;
- }
-
- dados.forEach(d=>{
- let item=document.createElement("div");
- item.className="item";
-
- let nome=document.createElement("strong");
- nome.textContent="Pix "+d.tipo;
-
- let detalhe=document.createElement("div");
- detalhe.className="small";
- detalhe.textContent=d.pessoa+" • SIMULAÇÃO";
-
- let valor=document.createElement("div");
- valor.className=d.tipo==="Recebido"?"green":"";
- valor.textContent=
- (d.tipo==="Recebido"?"+ ":"- ")+"R$ "+d.valor;
-
- item.append(nome,detalhe,valor);
- h.appendChild(item);
- });
-}
-
-function limpar(){
- if(confirm("Apagar todas as simulações?")){
- dados=[];
- localStorage.removeItem("pixHistorico");
- mostrar();
- }
-}
-
-let salvo=localStorage.getItem("pixNome");
-
-if(salvo){
- document.getElementById("titulo").textContent=salvo;
-}
-
-mostrar();
-</script>
-
-</body>
-</html>
 
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -216,40 +12,27 @@ mostrar();
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#f5f1fa;
- font-family:Arial,sans-serif;
- color:#241b2b;
+ margin:0;background:#f5f1fa;
+ font-family:Arial,sans-serif;color:#241b2b
 }
 header{
- background:#7020b5;
- color:white;
- padding:28px 20px;
- border-radius:0 0 25px 25px;
+ background:#7020b5;color:white;
+ padding:28px 20px;border-radius:0 0 25px 25px
 }
 h1{margin:0 0 20px}
 .saldo{font-size:30px;font-weight:bold}
 main{padding:20px;max-width:500px;margin:auto}
 .card{
- background:white;
- padding:20px;
- border-radius:18px;
- margin-bottom:16px;
- box-shadow:0 3px 12px #0000000c;
+ background:white;padding:20px;border-radius:18px;
+ margin-bottom:16px;box-shadow:0 3px 12px #0000000c
 }
 input,button{
- width:100%;
- padding:14px;
- margin-top:10px;
- border-radius:10px;
- font-size:16px;
+ width:100%;padding:14px;margin-top:10px;
+ border-radius:10px;font-size:16px
 }
 input{border:1px solid #ddd}
 button{
- border:0;
- background:#7020b5;
- color:white;
- font-weight:bold;
+ border:0;background:#7020b5;color:white;font-weight:bold
 }
 .sec{background:#eee;color:#40205c}
 .green{color:#16834b}
@@ -259,12 +42,9 @@ button{
 </head>
 
 <body>
-
 <header>
 <h1 id="titulo">Pix Alerta</h1>
-<div class="small" style="color:white">
-SALDO DEMONSTRATIVO
-</div>
+<div class="small" style="color:white">SALDO DEMONSTRATIVO</div>
 <div class="saldo">R$ 2.450,00</div>
 <div class="small" style="color:white">
 Valores fictícios para demonstração
@@ -272,138 +52,182 @@ Valores fictícios para demonstração
 </header>
 
 <main>
+<div class="card">
+<h3>Notificações</h3>
+<p id="status">Notificações ainda não ativadas.</p>
+<button onclick="ativarNotificacoes()">
+Ativar notificações
+</button>
+</div>
 
 <div class="card">
 <h3>Personalizar aplicativo</h3>
 <input id="nomeApp" placeholder="Novo nome do aplicativo">
-<button class="sec" onclick="mudarNome()">
-Salvar nome
-</button>
+<button class="sec" onclick="mudarNome()">Salvar nome</button>
 </div>
 
 <div class="card">
 <h3>Simular movimentação Pix</h3>
-
 <input id="pessoa" placeholder="Nome fictício">
+<input id="valor" placeholder="Valor (ex.: 150,00)" inputmode="decimal">
 
-<input id="valor"
-placeholder="Valor (ex.: 150,00)"
-inputmode="decimal">
+<button onclick="simular('Recebido')">Simular Pix recebido</button>
+<button class="sec" onclick="simular('Enviado')">Simular Pix enviado</button>
 
-<button onclick="simular('Recebido')">
-Simular Pix recebido
-</button>
-
-<button class="sec" onclick="simular('Enviado')">
-Simular Pix enviado
-</button>
-
-<p class="small">
-SIMULAÇÃO — não representa pagamento real.
-</p>
+<p class="small">SIMULAÇÃO — não representa pagamento real.</p>
 </div>
 
 <div class="card">
 <h3>Histórico de simulações</h3>
-<div id="historico">
-Nenhuma simulação realizada.
+<div id="historico">Nenhuma simulação realizada.</div>
+<button class="sec" onclick="limpar()">Limpar histórico</button>
 </div>
-<button class="sec" onclick="limpar()">
-Limpar histórico
-</button>
-</div>
-
 </main>
 
 <script>
-let dados=JSON.parse(
- localStorage.getItem("pixHistorico")||"[]"
-);
+let dados = JSON.parse(localStorage.getItem("pixHistorico") || "[]");
+let registroPush = null;
+
+async function prepararServiceWorker(){
+  if (!("serviceWorker" in navigator)) return null;
+  try {
+    registroPush = await navigator.serviceWorker.register("./service-worker.js");
+    return registroPush;
+  } catch(e) {
+    console.error(e);
+    return null;
+  }
+}
+
+async function ativarNotificacoes(){
+  const status = document.getElementById("status");
+
+  if (!("Notification" in window)) {
+    status.textContent = "Este navegador não oferece suporte a notificações.";
+    return;
+  }
+
+  if (!window.isSecureContext) {
+    status.textContent = "É necessário acessar o site por HTTPS.";
+    return;
+  }
+
+  const registro = await prepararServiceWorker();
+
+  if (!registro) {
+    status.textContent = "Não foi possível registrar o serviço de notificações.";
+    return;
+  }
+
+  try {
+    const permissao = await Notification.requestPermission();
+
+    if (permissao === "granted") {
+      status.textContent = "Notificações permitidas neste dispositivo!";
+      await registro.showNotification("Pix Alerta", {
+        body: "Notificações de demonstração ativadas.",
+        tag: "pix-alerta-teste"
+      });
+    } else {
+      status.textContent = "Permissão não concedida.";
+    }
+  } catch(e) {
+    status.textContent = "Não foi possível ativar as notificações.";
+  }
+}
+
+async function notificar(tipo, pessoa, valor){
+  if (!("Notification" in window) ||
+      Notification.permission !== "granted") return;
+
+  const registro = registroPush || await prepararServiceWorker();
+  if (!registro) return;
+
+  await registro.showNotification("Pix Alerta • SIMULAÇÃO", {
+    body: "Pix " + tipo.toLowerCase() +
+          ": R$ " + valor + " — " + pessoa,
+    tag: "pix-alerta-" + Date.now(),
+    icon: "./icon-192.png",
+    badge: "./icon-192.png"
+  });
+}
 
 function mudarNome(){
- let n=document.getElementById("nomeApp").value.trim();
- if(n){
- document.getElementById("titulo").textContent=n;
- localStorage.setItem("pixNome",n);
- }
+  const n = document.getElementById("nomeApp").value.trim();
+  if(n){
+    document.getElementById("titulo").textContent = n;
+    localStorage.setItem("pixNome", n);
+  }
 }
 
 function simular(tipo){
- let pessoa=document.getElementById("pessoa").value.trim();
- let valor=document.getElementById("valor").value.trim();
+  const pessoa = document.getElementById("pessoa").value.trim();
+  const valor = document.getElementById("valor").value.trim();
 
- if(!pessoa||!valor||
- !/^\d+(,\d{1,2})?$/.test(valor)||
- Number(valor.replace(",","."))<=0){
- alert("Digite um nome e um valor válido.");
- return;
- }
+  if(!pessoa || !valor ||
+     !/^\d+(,\d{1,2})?$/.test(valor) ||
+     Number(valor.replace(",",".")) <= 0){
+    alert("Digite um nome e um valor válido.");
+    return;
+  }
 
- dados.unshift({
- pessoa:pessoa,
- valor:valor,
- tipo:tipo
- });
-
- localStorage.setItem(
- "pixHistorico",
- JSON.stringify(dados)
- );
-
- mostrar();
-
- alert(
- "SIMULAÇÃO: Pix "+tipo.toLowerCase()+
- " de R$ "+valor+" para "+pessoa
- );
+  dados.unshift({pessoa, valor, tipo, data: new Date().toLocaleString("pt-BR")});
+  localStorage.setItem("pixHistorico", JSON.stringify(dados));
+  mostrar();
+  notificar(tipo, pessoa, valor);
+  alert("SIMULAÇÃO: Pix " + tipo.toLowerCase() +
+        " de R$ " + valor + " para " + pessoa);
 }
 
 function mostrar(){
- let h=document.getElementById("historico");
- h.innerHTML="";
+  const h = document.getElementById("historico");
+  h.replaceChildren();
 
- if(!dados.length){
- h.textContent="Nenhuma simulação realizada.";
- return;
- }
+  if(!dados.length){
+    h.textContent = "Nenhuma simulação realizada.";
+    return;
+  }
 
- dados.forEach(d=>{
- let item=document.createElement("div");
- item.className="item";
+  dados.forEach(d => {
+    const item = document.createElement("div");
+    item.className = "item";
 
- let nome=document.createElement("strong");
- nome.textContent="Pix "+d.tipo;
+    const nome = document.createElement("strong");
+    nome.textContent = "Pix " + d.tipo + " • SIMULAÇÃO";
 
- let detalhe=document.createElement("div");
- detalhe.className="small";
- detalhe.textContent=d.pessoa+" • SIMULAÇÃO";
+    const detalhe = document.createElement("div");
+    detalhe.className = "small";
+    detalhe.textContent = d.pessoa + " • " + (d.data || "");
 
- let valor=document.createElement("div");
- valor.className=d.tipo==="Recebido"?"green":"";
- valor.textContent=
- (d.tipo==="Recebido"?"+ ":"- ")+"R$ "+d.valor;
+    const valor = document.createElement("div");
+    valor.className = d.tipo === "Recebido" ? "green" : "";
+    valor.textContent = (d.tipo === "Recebido" ? "+ " : "- ") + "R$ " + d.valor;
 
- item.append(nome,detalhe,valor);
- h.appendChild(item);
- });
+    item.append(nome, detalhe, valor);
+    h.appendChild(item);
+  });
 }
 
 function limpar(){
- if(confirm("Apagar todas as simulações?")){
- dados=[];
- localStorage.removeItem("pixHistorico");
- mostrar();
- }
+  if(confirm("Apagar todas as simulações?")){
+    dados = [];
+    localStorage.removeItem("pixHistorico");
+    mostrar();
+  }
 }
 
-let salvo=localStorage.getItem("pixNome");
+const salvo = localStorage.getItem("pixNome");
+if(salvo) document.getElementById("titulo").textContent = salvo;
 
-if(salvo){
- document.getElementById("titulo").textContent=salvo;
+if ("Notification" in window) {
+  document.getElementById("status").textContent =
+    Notification.permission === "granted"
+      ? "Notificações permitidas."
+      : "Notificações ainda não ativadas.";
 }
 
+prepararServiceWorker();
 mostrar();
 </script>
-
 </body>
 </html>

@@ -61,7 +61,42 @@ Ativar notificações
 </div>
 
 <div class="card">
-<h3>Personalizar aplicativo</h3>
+<h3>Per
+<hr>
+
+<h3>
+<hr>
+
+<h3>Trocar ícone do aplicativo</h3>
+
+<img
+  id="previewIcone"
+  src="./icon-192.png"
+  alt="Ícone atual"
+  style="
+    width:100px;
+    height:100px;
+    object-fit:cover;
+    border-radius:22px;
+    display:block;
+    margin:15px auto;
+  "
+>
+
+<input
+  type="file"
+  id="escolherIcone"
+  accept="image/png,image/jpeg,image/webp"
+>
+
+<button class="sec" onclick="salvarIcone()">
+  Salvar novo ícone
+</button>
+
+<button class="sec" onclick="restaurarIcone()">
+  Restaurar ícone original
+</button>
+</h3>
 <input id="nomeApp" placeholder="Novo nome do aplicativo">
 <button class="sec" onclick="mudarNome()">Salvar nome</button>
 </div>

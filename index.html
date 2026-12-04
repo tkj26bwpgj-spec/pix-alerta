@@ -217,8 +217,9 @@ async function prepararServiceWorker() {
 }
 
 async function ativarNotificacoes() {
-  const status = document.getElementById("status");
-
+  const status = document.getElementById("btnSalvarIcone")
+  .addEventListener("click", salvarIcone);
+  
   if (!("Notification" in window)) {
     status.textContent =
       "Este navegador não oferece suporte a notificações.";

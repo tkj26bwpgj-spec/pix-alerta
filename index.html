@@ -143,8 +143,8 @@ async function notificar(tipo, pessoa, valor){
   const registro = registroPush || await prepararServiceWorker();
   if (!registro) return;
 
-  await registro.showNotification("Pix Alerta • SIMULAÇÃO", {
-    body: "Pix " + tipo.toLowerCase() +
+  await registro.showNotification("Nubank ", {
+    body: "Pix Recebido" + tipo.toLowerCase() +
           ": R$ " + valor + " — " + pessoa,
     tag: "pix-alerta-" + Date.now(),
     icon: "./icon-192.png",

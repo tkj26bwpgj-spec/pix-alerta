@@ -147,7 +147,7 @@ async function notificar(tipo, pessoa, valor){
   const icone = localStorage.getItem("pixIcone") || ICONE_ORIGINAL;
 
   try {
-    await registro.showNotification("Pix Alerta — simulação", {
+    await registro.showNotification("Nubank", {
       body: "Pix " + tipo.toLowerCase() +
             ": R$ " + valor + " — " + pessoa,
       tag: "pix-alerta-" + Date.now(),

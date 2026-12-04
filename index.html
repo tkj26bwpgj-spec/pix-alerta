@@ -1,17 +1,21 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#7020b5">
+
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pix Alerta">
-
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
 
 <title>Pix Alerta</title>
+
+<link rel="manifest" href="./manifest.json">
+
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 
 <style>
 * { box-sizing: border-box; }
@@ -299,7 +303,6 @@ function salvarIcone() {
 
     try {
       localStorage.setItem("pixIcone", imagem);
-
       document.getElementById("previewIcone").src = imagem;
 
       alert("Novo ícone salvo com sucesso!");
@@ -347,7 +350,6 @@ function mudarNome() {
   }
 
   document.getElementById("titulo").textContent = nome;
-
   document.title = nome;
 
   alert("Nome alterado nesta página!");
@@ -387,7 +389,11 @@ function simular(tipo) {
   const icone =
     localStorage.getItem("pixIcone") || ICONE_ORIGINAL;
 
-  if (Notification.permission === "granted" && registroPush) {
+  if (
+    "Notification" in window &&
+    Notification.permission === "granted" &&
+    registroPush
+  ) {
     registroPush.showNotification(
       "Pix Alerta — simulação",
       {
@@ -422,9 +428,10 @@ function mostrarHistorico() {
     titulo.textContent = item.tipo + " — " + item.pessoa;
 
     const valor = document.createElement("div");
-    valor.textContent = "R$ " + Number(item.valor).toLocaleString("pt-BR", {
-      minimumFractionDigits: 2
-    });
+    valor.textContent = "R$ " +
+      Number(item.valor).toLocaleString("pt-BR", {
+        minimumFractionDigits: 2
+      });
 
     const data = document.createElement("div");
     data.className = "small";
@@ -435,6 +442,8 @@ function mostrarHistorico() {
     historico.appendChild(div);
   });
 }
+
+// LIMPAR HISTÓRICO
 
 function limpar() {
   if (!confirm("Deseja limpar todo o histórico?")) return;
